@@ -28,7 +28,7 @@ jobs:
           if test -f coverage/coverage-summary.json; then
             node -e "for(const [name,m] of Object.entries(require('./coverage/coverage-summary.json').total)) if(m.total) console.log('- '+name+' '+m.pct+'%')" >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
@@ -36,7 +36,7 @@ jobs:
           retention-days: 14
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-results

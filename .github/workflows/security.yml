@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
       - run: npm audit --audit-level=moderate --json > npm-audit.json
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: npm-audit
