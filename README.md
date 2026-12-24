@@ -32,14 +32,14 @@ Open **http://127.0.0.1:3000**. The server seeds three performances, each with 1
 
 ## Engineering decisions
 
-| Problem | Approach |
-| --- | --- |
-| Simultaneous requests | SQLite write transactions plus unique performance and seat keys |
-| Lost checkout response | A repeated checkout token returns the original order |
-| Stale checkout in another tab | Changing the cart rotates the token and closes outdated payment reviews |
-| Abandoned sessions | FIFO admission with a 30-second inactivity timeout and a fixed five-minute hold deadline |
-| Untrusted prices | The server reads integer prices from the seat inventory |
-| Repeatable tests | An injected clock, temporary databases, worker threads and isolated Chromium sessions |
+| Problem                       | Approach                                                                                 |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| Simultaneous requests         | SQLite write transactions plus unique performance and seat keys                          |
+| Lost checkout response        | A repeated checkout token returns the original order                                     |
+| Stale checkout in another tab | Changing the cart rotates the token and closes outdated payment reviews                  |
+| Abandoned sessions            | FIFO admission with a 30-second inactivity timeout and a fixed five-minute hold deadline |
+| Untrusted prices              | The server reads integer prices from the seat inventory                                  |
+| Repeatable tests              | An injected clock, temporary databases, worker threads and isolated Chromium sessions    |
 
 A single-host deployment keeps the transaction boundary easy to inspect. Each active browser polls every four seconds. This is a simulated checkout for a fictional concert. Real payment collection, user accounts, ticket validation and multi-host scaling are outside this version.
 
@@ -61,12 +61,12 @@ GitHub Actions runs quality checks, a container smoke test, npm advisory checks 
 
 ## Project layout
 
-| Directory | Contents |
-| --- | --- |
-| [src/server](src/server) | Request validation, sessions, SQLite schema, seat holds, queue and orders |
-| [src/web](src/web) | Shared contracts, seat map, checkout and ticket history |
-| [public](public) | HTML, responsive CSS, icon and original AI-generated concert artwork |
-| [tests](tests) and [e2e](e2e) | Database, HTTP, DOM and browser tests |
-| [deploy](deploy) | Example Nginx TLS proxy configuration |
+| Directory                     | Contents                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| [src/server](src/server)      | Request validation, sessions, SQLite schema, seat holds, queue and orders |
+| [src/web](src/web)            | Shared contracts, seat map, checkout and ticket history                   |
+| [public](public)              | HTML, responsive CSS, icon and original AI-generated concert artwork      |
+| [tests](tests) and [e2e](e2e) | Database, HTTP, DOM and browser tests                                     |
+| [deploy](deploy)              | Example Nginx TLS proxy configuration                                     |
 
 DM Sans is bundled locally from Fontsource. The build copies its SIL Open Font License to `/font-license.txt`.
