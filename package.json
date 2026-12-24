@@ -23,7 +23,7 @@
     "@biomejs/biome": "2.6.12",
     "@fontsource-variable/dm-sans": "5.3.1",
     "@playwright/test": "1.66.1",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "4.1.12",
     "jsdom": "29.1.1",
     "typescript": "6.0.3",
