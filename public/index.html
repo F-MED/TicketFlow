@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#7040ee">
+    <title>Nova Vale • TicketFlow</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/app.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="/" class="brand"><img src="/icon.svg" alt="" width="35" height="35">TicketFlow</a>
+        <ol aria-label="Booking progress">
+          <li id="step1" aria-current="step"><b>1</b>Select seats</li>
+          <li id="step2"><b>2</b>Checkout</li>
+          <li id="step3"><b>3</b>Confirmation</li>
+        </ol>
+        <button type="button" id="tickets" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z M15 6v2m0 3v2m0 3v2" />
+          </svg
+          >My tickets
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <span class="tag"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5L21 3v13M9 9l12-2" />
+            <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+            <ellipse cx="18" cy="16" rx="3" ry="2.5" />
+          </svg>
+          Live concert</span
+        >
+        <h1>Nova Vale <span>— Afterglow Tour</span></h1>
+        <div class="details">
+          <button type="button" id="date" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M7 3v4m10-4v4M3 10h18" />
+            </svg><span id="date-label">Loading dates…</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg
+            >Aurora Hall, Austin, TX</span
+          >
+        </div>
+      </div>
+      <div id="alert" role="alert"></div>
+      <section id="waiting" class="panel" hidden>
+        <h2>You're in the waiting room</h2>
+        <p id="place" aria-live="polite"></p>
+        <p>Leave this page open. Your seat map will appear automatically.</p>
+      </section>
+      <div class="layout" id="booking">
+        <section class="panel map">
+          <div class="line">
+            <h2>Select your seats</h2>
+            <span class="live" id="live">Connecting</span>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div class="stage">STAGE</div>
+          <fieldset class="seating" id="seating" aria-label="Seat map"></fieldset>
+          <p class="hint">Select up to 6 seats per order</p>
+        </section>
+        <aside class="panel">
+          <div class="line">
+            <h2>Order summary</h2>
+            <span id="count">0</span>
+          </div>
+          <div id="cart" aria-live="polite"></div>
+          <p id="timer" hidden></p>
+          <div class="line total">
+            <strong>Total <small>USD</small></strong><strong id="total">$0.00</strong>
+          </div>
+          <button type="button" id="checkout" class="primary" disabled>
+            Continue to checkout
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+          <div class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg
+            >Demo checkout · No real charges
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="line">
+        <h2 id="heading">Booking</h2>
+        <button type="button" id="close" aria-label="Close">×</button>
+      </div>
+      <div id="dialog-content"></div>
+      <p id="problem" role="alert"></p>
+    </dialog>
+  </body>
+</html>
